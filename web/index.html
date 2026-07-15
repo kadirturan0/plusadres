@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Plus Adres Kurulum Rehberi</title>
+  <title>Plus Adres Kurulum Rehberi & Yardım</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -12,7 +12,7 @@
       margin: 0;
       padding: 40px 20px;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
       min-height: 100vh;
       box-sizing: border-box;
@@ -22,24 +22,64 @@
       padding: 40px;
       border-radius: 12px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      max-width: 600px;
+      max-width: 650px;
       width: 100%;
-      text-align: center;
+      box-sizing: border-box;
     }
     .logo {
       font-size: 40px;
-      margin-bottom: 20px;
+      margin-bottom: 10px;
+      text-align: center;
     }
     h1 {
       font-size: 24px;
-      margin-bottom: 16px;
+      margin-bottom: 24px;
       color: #008060;
+      text-align: center;
     }
+    
+    /* Tabs styling */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid #e1e3e5;
+      margin-bottom: 24px;
+    }
+    .tab {
+      flex: 1;
+      padding: 12px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 15px;
+      color: #6d7175;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .tab.active {
+      color: #008060;
+      border-bottom-color: #008060;
+    }
+    .tab:hover:not(.active) {
+      color: #202223;
+      border-bottom-color: #c9cccf;
+    }
+    
+    /* Content styling */
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
     p {
-      font-size: 16px;
+      font-size: 15px;
       line-height: 1.5;
       color: #6d7175;
       margin-bottom: 24px;
+    }
+    .text-center {
+      text-align: center;
     }
     .btn {
       display: inline-block;
@@ -62,7 +102,6 @@
       transform: translateY(0);
     }
     .steps {
-      text-align: left;
       background: #f9fafb;
       border: 1px solid #e1e3e5;
       border-radius: 8px;
@@ -75,7 +114,7 @@
       margin-bottom: 12px;
       color: #202223;
     }
-    .steps ol {
+    .steps ol, .steps ul {
       margin: 0;
       padding-left: 20px;
       color: #4a4d50;
@@ -84,27 +123,140 @@
     .steps li {
       margin-bottom: 8px;
     }
+
+    .code-box {
+      background: #f1f2f4;
+      color: #202223;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: SFMono-Regular, Consolas, Monaco, monospace;
+      font-size: 13px;
+      margin: 4px 0;
+      border: 1px solid #d1d3d5;
+      display: inline-block;
+    }
+    
+    .footer {
+      margin-top: 30px;
+      font-size: 13px;
+      color: #8c9196;
+      text-align: center;
+    }
+    .footer a {
+      color: #008060;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="logo">📍</div>
-    <h1>Plus Adres Kurulumu Başarılı!</h1>
-    <p>Plus Adres eklentisi mağazanıza kuruldu. İl, İlçe, Mahalle Seçimi, Fatura Bilgileri ve Yasal Onay bloklarını etkinleştirmek ve düzenlemek için aşağıdaki butonu kullanarak Checkout Editor'e gidebilirsiniz.</p>
-    
-    <a href="https://admin.shopify.com" target="_blank" target="_top" class="btn" id="editor-link">Checkout Editor'e Git</a>
+    <h1>Plus Adres Yönetim Paneli</h1>
 
-    <div class="steps">
-      <h2>Nasıl Aktif Edilir?</h2>
-      <ol>
-        <li>Yukarıdaki butona tıklayarak ödeme sayfası düzenleyicisine geçiş yapın.</li>
-        <li>Sol alt menüden <strong>"Uygulama Bloğu Ekle"</strong> butonuna tıklayın.</li>
-        <li>Listelenen 3 adet <strong>Plus Adres</strong> bloğunu sürükleyip ödeme sayfanızda istediğiniz alana yerleştirin.</li>
-        <li>Sağ menüden isteğe bağlı ayarları (zorunlu yapma, sözleşme sayfa linkleri vb.) yapılandırıp <strong>Kaydet</strong> butonuna basın.</li>
-      </ol>
+    <!-- Tab Seçenekleri -->
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('home-tab', this)">Anasayfa</div>
+      <div class="tab" onclick="switchTab('help-tab', this)">Yardım ve Metafield Kurulumu</div>
+    </div>
+
+    <!-- Anasayfa Sekmesi -->
+    <div id="home-tab" class="tab-content active">
+      <p class="text-center">Plus Adres eklentisi mağazanıza başarıyla kuruldu. İl, İlçe, Mahalle Seçimi, Fatura Bilgileri ve Yasal Onay bloklarını ödeme sayfanızda etkinleştirmek için aşağıdaki butonu kullanarak Checkout Editor'e gidebilirsiniz.</p>
+      
+      <div class="text-center">
+        <a href="https://admin.shopify.com" target="_top" class="btn" id="editor-link">Checkout Editor'e Git</a>
+      </div>
+
+      <div class="steps">
+        <h2>Nasıl Aktif Edilir?</h2>
+        <ol>
+          <li>Yukarıdaki butona tıklayarak ödeme sayfası düzenleyicisine geçiş yapın.</li>
+          <li>Sol alt menüden <strong>"Uygulama Bloğu Ekle"</strong> butonuna tıklayın.</li>
+          <li>Listelenen 3 adet <strong>Plus Adres</strong> bloğunu sürükleyip ödeme sayfanızda istediğiniz alana yerleştirin.</li>
+          <li>Sağ menüden isteğe bağlı ayarları (zorunlu yapma, sözleşme sayfa linkleri vb.) yapılandırıp <strong>Kaydet</strong> butonuna basın.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Yardım Sekmesi -->
+    <div id="help-tab" class="tab-content">
+      <p>Bu kılavuz, ödeme sayfasında müşterilerden aldığınız İl, İlçe, Mahalle, Fatura Bilgileri ve KVKK Onayı gibi verileri Sipariş Metafield'larında saklamanızı sağlar.</p>
+
+      <div class="steps">
+        <h2>Metafield (Özel Veri) Kurulum Kılavuzu</h2>
+        <p style="font-size:14px; margin-bottom:12px;">Checkout alanlarının siparişe otomatik yazılması için Shopify Admin panelinizde aşağıdaki tanımlamaları bir kez oluşturmanız gerekir:</p>
+        <ol>
+          <li>Shopify Admin panelinizden <strong>Ayarlar > Özel Veriler (Custom Data)</strong> sayfasına gidin.</li>
+          <li>Sayfadaki listeden <strong>Siparişler (Orders)</strong> seçeneğine tıklayın.</li>
+          <li>Sağ üstteki <strong>Tanım Ekle (Add definition)</strong> butonuna basarak aşağıdaki alanları sırasıyla oluşturun:</li>
+        </ol>
+
+        <ul style="list-style-type: none; padding-left: 0; margin-top: 15px;">
+          <li style="border-bottom: 1px solid #e1e3e5; padding-bottom: 10px; margin-bottom: 10px;">
+            <strong>1. Seçilen İl</strong><br>
+            Anahtar: <span class="code-box">checkout.secilen_il</span><br>
+            Tür: <code>Tek satırlı metin</code> (Single-line text)
+          </li>
+          <li style="border-bottom: 1px solid #e1e3e5; padding-bottom: 10px; margin-bottom: 10px;">
+            <strong>2. Seçilen İlçe</strong><br>
+            Anahtar: <span class="code-box">checkout.secilen_ilce</span><br>
+            Tür: <code>Tek satırlı metin</code> (Single-line text)
+          </li>
+          <li style="border-bottom: 1px solid #e1e3e5; padding-bottom: 10px; margin-bottom: 10px;">
+            <strong>3. Seçilen Mahalle</strong><br>
+            Anahtar: <span class="code-box">checkout.secilen_mahalle</span><br>
+            Tür: <code>Tek satırlı metin</code> (Single-line text)
+          </li>
+          <li style="border-bottom: 1px solid #e1e3e5; padding-bottom: 10px; margin-bottom: 10px;">
+            <strong>4. Fatura Türü</strong><br>
+            Anahtar: <span class="code-box">checkout.fatura_turu</span><br>
+            Tür: <code>Tek satırlı metin</code> (Single-line text)
+          </li>
+          <li style="border-bottom: 1px solid #e1e3e5; padding-bottom: 10px; margin-bottom: 10px;">
+            <strong>5. Vergi Dairesi</strong><br>
+            Anahtar: <span class="code-box">checkout.vergi_dairesi</span><br>
+            Tür: <code>Tek satırlı metin</code> (Single-line text)
+          </li>
+          <li style="border-bottom: 1px solid #e1e3e5; padding-bottom: 10px; margin-bottom: 10px;">
+            <strong>6. Vergi Numarası</strong><br>
+            Anahtar: <span class="code-box">checkout.vergi_numarasi</span><br>
+            Tür: <code>Tek satırlı metin</code> (Single-line text)
+          </li>
+          <li>
+            <strong>7. KVKK Onayı</strong><br>
+            Anahtar: <span class="code-box">checkout.kvkk_onay</span><br>
+            Tür: <code>Tek satırlı metin</code> (Single-line text)
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Footer ve Businessup.com.tr Linki -->
+    <div class="footer">
+      Geliştirici ve Destek: <a href="https://businessup.com.tr" target="_blank">Businessup.com.tr</a>
     </div>
   </div>
+
   <script>
+    // Tab Değiştirme Fonksiyonu
+    function switchTab(tabId, tabEl) {
+      // Aktif sekme içeriklerini gizle
+      const contents = document.querySelectorAll('.tab-content');
+      contents.forEach(c => c.classList.remove('active'));
+      
+      // Sekme butonlarının aktif stillerini kaldır
+      const tabs = document.querySelectorAll('.tab');
+      tabs.forEach(t => t.classList.remove('active'));
+      
+      // Seçilen sekmeyi aktif et
+      document.getElementById(tabId).classList.add('active');
+      tabEl.classList.add('active');
+    }
+
     // Shopify admin iframe'i içinden mağaza adını alıp yönlendirmeyi düzenleme
     const urlParams = new URLSearchParams(window.location.search);
     const shop = urlParams.get('shop');
