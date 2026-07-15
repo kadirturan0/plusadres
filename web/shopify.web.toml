@@ -1,0 +1,8 @@
+# shopify.web.toml
+# Identifies the directory containing the web components of your app
+
+type = "backend"
+
+[commands]
+dev = "node server.js"
+port = 8080
